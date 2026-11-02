@@ -1,6 +1,6 @@
 ---
 name: product-spec
-description: Create or revise a project's living product spec (docs/product.md), the current expected shape of the product. Use when the user asks to write or update the product spec, or when a settled decision changes what the product should be. Not for one change's plan (plan-work) or progress state (wayfinder).
+description: Create or revise a project's living product spec (docs/product.md), the current expected shape of the product, and its required reader overview (docs/overview.md), a short illustrated page for people. Use when the user asks to write or update the product spec or overview, or when a settled decision changes what the product should be. Not for one change's plan (plan-work) or progress state (wayfinder).
 ---
 
 # Product Spec
@@ -20,7 +20,8 @@ Update on events, not on a calendar:
 - the user changes an expectation.
 
 Update the spec in the same change that alters the product's shape. Work that leaves the
-shape unchanged does not touch it.
+shape unchanged does not touch it. Every spec change also brings `docs/overview.md` up to
+date (see Keep the overview).
 
 ## Write it
 
@@ -59,6 +60,35 @@ Last confirmed: <YYYY-MM-DD | not yet confirmed>
 ## Open questions
 - <question>; blocks: <what>
 ```
+
+## Keep the overview
+
+Every project with a product spec also keeps `docs/overview.md`: one page that lets a
+stakeholder or new team member understand the product in about five minutes. This skill
+owns it. Create it with the spec, and update it in the same change whenever the spec, the
+blueprint's target structure or route, or a recorded decision changes what it says. A spec
+without a current overview is incomplete; when you touch such a spec, add the overview.
+
+The overview is a reading copy, not an authority. Every statement comes from the spec,
+the blueprint (`docs/architecture.md` or the project's equivalent roadmap) or a recorded
+decision. Fix a conflict in the owning document first, and say plainly when something is
+not yet agreed. Task status stays in wayfinder; the overview links to it.
+
+Write it in plain language for its audience:
+
+- what the product is, who it serves and why, in two or three sentences;
+- at least one diagram of how it works or the target picture, plus a route diagram when a
+  blueprint or roadmap exists;
+- what it will and will not do;
+- the route at milestone level, with dates only where the blueprint gives them;
+- the decisions needed from readers, taken from the open questions;
+- links to the spec, the blueprint and the wayfinder map.
+
+Keep each diagram's source (Mermaid, Graphviz, SVG) beside its rendered image so it can
+be regenerated, and check the rendered image is legible in each format readers receive; a
+Word page shrinks wide diagrams until the text is unreadable. Produce Word or PDF copies
+only when the audience needs them, regenerated from the Markdown. Write the prose without
+AI writing patterns, using `humanizer` when available.
 
 ## Boundaries
 

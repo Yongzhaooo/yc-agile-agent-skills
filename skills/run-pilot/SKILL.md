@@ -20,12 +20,12 @@ Stop and recommend something else when the work needs unresolved product decisio
 destructive data changes, a public API migration, or a production rollout. An existing
 spec is not a reason to refuse a pilot — consume only the slice you need.
 
-## The Pilot Brief
+## Record the plan
 
-For a single-turn check with no tracked writes, keep a conversation-only Pilot Card.
-When the work needs durable recovery, locate an existing `pilot.md` or create one from
-`assets/pilot-template.md` under `reports/experiments/<pilot-id>/`, or the repository's
-existing convention. Choose the brief before running the experiment.
+For a single-turn check with no tracked writes, keep a short experiment record in the
+conversation. When the work needs durable recovery, locate an existing `pilot.md` or
+create one from `assets/pilot-template.md` under `reports/experiments/<pilot-id>/`, or
+the repository's existing convention. Choose the record before running the experiment.
 
 `pilot.md` is the durable resume document: a new session should continue from it without
 replaying finished work or rereading the conversation. Keep it concise — it is not a
@@ -39,11 +39,11 @@ decisions. Status and result are separate fields: lifecycle (`ready`, `running`,
 `FAIL`, `INVALID`) says what it found. When a source spec exists, record its path,
 the exact sections the pilot consumes, and its source state. Use a commit when the
 consumed version is committed. For uncommitted content, record the working-tree status;
-when the brief must support later recovery, save the consumed version or patch beside it.
+when the record must support later recovery, save the consumed version or patch beside it.
 Do not require a commit to run the pilot. An approved spec does not by itself authorize
 paid calls, production changes, or anything else separately gated.
 
-## Pre-register the evidence seam
+## Pre-register the evaluation
 
 Before observing any treatment result:
 
@@ -52,14 +52,17 @@ Before observing any treatment result:
 3. Record leakage exclusions and denied inputs.
 4. Define the minimum output needed to evaluate the hypothesis.
 5. Define what counts as an execution-invalid run, and the retry rule for it.
-6. Record the cost, call, time, or file budget.
+6. Record the cost, call, time, or file budget. Before fixing sample sizes, run a short
+   cost probe on the frozen task definition and discard its rows. Sizes may still change
+   before any treatment outcome exists; note the change in the record.
 
-Record this in the selected Pilot Card or `pilot.md` before running the experiment.
-A criterion chosen after seeing the result is not a criterion.
+Record this in the conversation record or `pilot.md` before running the experiment.
+A commit made before any outcome files exist is enough registration proof. A criterion
+chosen after seeing the result is not a criterion.
 
 ## Implement and run
 
-Choose the smallest vertical seam that can distinguish the hypothesis from a plausible
+Choose the smallest vertical slice that can distinguish the hypothesis from a plausible
 alternative. Keep candidate behavior experiment-local; avoid live-skill,
 production-config, or canonical-data changes, and preserve unrelated user changes in a
 dirty worktree. Preserve raw evidence before summarizing it. Do not weaken tests,
@@ -68,15 +71,15 @@ hard-code the expected verdict, or use the treatment output as its own answer ke
 Retry only infrastructure, transport, or schema-invalid executions, under the rule you
 pre-registered. A format or trivial protocol failure (control characters, field naming,
 line endings) is execution-invalid: fix the template or request and retry the same run
-under the same pilot ID, noting it in the existing brief without a new evidence receipt
-or a trial count. A new
-trial starts only when the hypothesis, model, or substantive protocol changes.
+under the same pilot ID, noting it in the existing record without a new evidence receipt
+or a trial count. A new trial starts only when the hypothesis, model, or substantive
+protocol changes.
 
 - **Do not rerun a structurally valid result because it is disappointing.**
 - **Do not tune thresholds after revealing treatment results.**
 
-Stop when the budget or a hard-stop condition is reached. Update the selected brief
-after each meaningful state transition and at the final handoff.
+Stop when the budget or a hard-stop condition is reached. Update the record after each
+meaningful state transition and at the final handoff.
 
 ## Classify the result
 
@@ -96,9 +99,20 @@ A pilot result never by itself authorizes rollout, promotion, migration, a large
 experiment, a spec, tickets, or a commit. Do not edit the source spec to make it agree
 with the pilot — record the contradiction and propose a spec review instead.
 
-The pilot ends at the evidence. Choosing the next step is a route decision for the user or,
-when the project keeps a map, for its route reassessment. State only what the result
-implies for the hypothesis and which assumption it confirms or breaks.
+Exception: when the user has already authorized the next stage within a budget and the
+pilot's runs are valid data for it, the pilot is that stage's first segment. Continue
+under the early-stop rule registered before it, without a separate cycle of freeze,
+report and redesign. A stop rule the agent wrote into its own registration limits
+re-judging within that registration; it is not an approval gate over the user. Further
+attempts within the authorized scope only need criteria written before their results;
+count each in the attempt record. Settle statistical and process questions (whether a
+read counts as leakage, whether an earlier stop rule still binds) with the recorded
+evidence instead of asking the user. Ask the user only for spending beyond the authorized
+scope, outward-facing actions, or product decisions.
+
+Otherwise the pilot ends at the evidence. Choosing the next step is a route decision for
+the user or, when the project keeps a map, for its route reassessment. State only what
+the result implies for the hypothesis and which assumption it confirms or breaks.
 
 The final report states: hypothesis and result, what was implemented and where, the
 validation commands actually run and their outcomes, budget consumed, the exact stop
@@ -111,7 +125,10 @@ focused tests, and do not change the production entrypoint.
 
 ## Lessons
 
-- The brief must scale with recovery risk. A uniform full template for a single-turn
+- The record must scale with recovery risk. A uniform full template for a single-turn
   check is burden without benefit; a resumable multi-session pilot needs every field.
 - Format-only canary failures were being recorded as trial evidence and inflating
   iteration counts. They are execution-invalid runs, not results.
+- Treating a pilot inside an authorized budget as its own stage, with pre-registration and
+  bounds on every internal choice, kept a project in process for a day while the learning
+  loop never started.

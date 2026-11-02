@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills/agy-execution/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import pi_transport as pi
+import agy_execution
 
 
 def events(response="中文完成", **changes):
@@ -105,12 +106,20 @@ class ExecutionTests(unittest.TestCase):
         for helper in ("pi_transport.py", "pi_accounts.py", "pi_cli_quota.ps1", "pi_dialogue.py", "pi_background.py", "primary_bridge.ts"):
             source = (SCRIPTS/helper).read_bytes()
             self.assertEqual(source, (ROOT/"skills/agy-assist/scripts"/helper).read_bytes())
+        self.assertEqual((SCRIPTS.parent/"references/pi-setup.md").read_bytes(),
+                         (ROOT/"skills/agy-assist/references/pi-setup.md").read_bytes())
         with tempfile.TemporaryDirectory() as folder:
             skill = Path(folder)/"SKILL.md"
             skill.write_text("text only", encoding="utf-8")
             self.assertEqual(pi.resolve_skill(str(skill.parent)), skill)
             with self.assertRaises(ValueError):
                 pi.resolve_skill("missing-uninstalled-skill")
+
+    def test_model_confirmation_error_points_to_acp14_patch(self):
+        error = agy_execution.explain("Antigravity did not confirm the requested model selection")
+        self.assertIn("compatibility patch", error)
+        self.assertIn("references/pi-setup.md", error)
+        self.assertEqual(agy_execution.explain("Pi exited 7"), "Pi exited 7")
 
 
 if __name__ == "__main__":

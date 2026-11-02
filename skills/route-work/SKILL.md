@@ -57,13 +57,13 @@ Feasibility doubts about the fix go to `run-pilot` first.
 Returning to long work: `wayfinder`. Leaving work for another agent or session: `handoff`.
 
 **Codebase health.**
-`improve-codebase-architecture` to find friction → `codebase-design` as the criteria for
-the chosen candidate → `plan-work` if the refactor is non-trivial.
+`codebase-design`, asked to inspect for deepening, to find friction and judge the chosen
+candidate → `plan-work` if the refactor is non-trivial.
 
 **Standalone.** `local-ci` to set up or change a local CI script and hooks;
-`bounded-filesystem-cleanup-safety` before destructive cleanup;
 `github-release-recovery` when a tag and its Release disagree; `agy-assist` for bounded
-reading, polishing or a second opinion; `clean-action` only on explicit request.
+reading, polishing or a second opinion when the user asks for AGY; `clean-action` only on
+explicit request.
 
 ## Close pairs
 
@@ -75,8 +75,8 @@ reading, polishing or a second opinion; `clean-action` only on explicit request.
 | `test-verification` / `local-ci` | Which checks this change needs / the project's local CI pipeline, its hooks and its failures. |
 | `proposal-review` / `code-review` / `maintainer-review` | Unimplemented approach / an existing diff / long-term design of a subsystem or patch series. |
 | `codex-delegation` / `claude-delegation` / `agy-execution` | Pick by runtime: Codex subagents / Claude Code Agent tool / Pi + Antigravity. `agy-execution` needs the user to ask for AGY. |
-| `agy-assist` / `agy-execution` | Text only / implementation and tests. |
-| `codebase-design` / `improve-codebase-architecture` / `system-blueprint` | Criteria for one boundary / a scan for where friction is / the target structure and route for the whole change. |
+| `agy-assist` / `agy-execution` | Supplied text only / implementation, tests, or a review that must read the repository. |
+| `codebase-design` / `system-blueprint` | One boundary, or an inspection for where friction is / the target structure and route for the whole change. |
 
 ## Human decisions
 

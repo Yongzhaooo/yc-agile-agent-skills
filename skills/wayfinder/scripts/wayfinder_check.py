@@ -34,8 +34,11 @@ LOG_LINE_RES = (
     re.compile(r"panicked at "),
 )
 FIX_HINT = (
-    "Replace instead of appending: move finished items to docs/wayfinder-done.md or their owner, "
-    "keep receipts, IDs, counts and logs in the owning record, and rewrite stale Current answer text."
+    "Restructure the whole map, not just this turn's entry: move finished or superseded items to "
+    "docs/wayfinder-done.md or their owner, merge duplicates, cut entries to state, next step and link, "
+    "keep receipts, IDs, counts and logs in the owning record, and rewrite stale Current answer text. "
+    "Leave room for later updates instead of landing just under the budget; keep other sessions' "
+    "claims and current recovery pointers."
 )
 NOT_MINE = "If this turn did not edit the map (another session did), say so and stop; this reminder fires once."
 
@@ -181,7 +184,7 @@ def snapshot(state: dict, paths: list[Path], reset: bool) -> list[str]:
         state["maps"][str(path)] = text
         result = evaluate(text, text)
         if result["notices"]:
-            notes.append(message(path, result["notices"]) + " Compact it when this task touches the map; never grow it.")
+            notes.append(message(path, result["notices"]) + " Restructure it when this task touches the map; never grow it.")
     return notes
 
 
@@ -218,7 +221,7 @@ def run_hook(event: str) -> int:
     starts = (payload.get("workspacePaths") or []) if agy else [payload.get("cwd", "")]
     paths = sorted({p for p in map(map_path, starts) if p})
     if not session or not paths:
-        print("{}" if agy else "", end="")
+        print("{}")
         return 0
     session = ("agy:" if agy else "agent:") + session
     state = load_state(session)
@@ -231,6 +234,8 @@ def run_hook(event: str) -> int:
         elif event == "session-start" and notes:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "additionalContext": " ".join(notes)}}))
+        else:
+            print("{}")
         return 0
     if event in ("stop", "agy-stop"):
         reason = None if payload.get("stop_hook_active") else stop_reason(state)
@@ -239,13 +244,15 @@ def run_hook(event: str) -> int:
             print(json.dumps({"decision": "continue", "reason": reason} if reason else {}))
         elif reason:
             print(json.dumps({"decision": "block", "reason": reason}))
+        else:
+            print("{}")
         return 0
     print(f"unknown hook event: {event}", file=sys.stderr)
     return 2
 
 
 def main(argv: list[str] | None = None) -> int:
-    sys.stdout.reconfigure(errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("path", nargs="?", default=str(MAP))
     parser.add_argument("--hook", choices=("session-start", "user-prompt-submit", "stop",

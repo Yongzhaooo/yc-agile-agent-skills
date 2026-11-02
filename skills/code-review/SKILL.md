@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review an existing diff against repository standards and intended behavior without editing code. Use proposal-review for an unimplemented approach and maintainer-review for deep long-term subsystem design scrutiny.
+description: Review an existing diff against repository standards and intended behavior without editing code. Use proposal-review for an unimplemented approach, maintainer-review for deep long-term subsystem design scrutiny, and ponytail-review only when the user asks for a ponytail quality pass (bugs, load, what to delete).
 ---
 
 # Code Review

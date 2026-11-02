@@ -140,8 +140,7 @@ def stop_process(proc):
     proc.wait(timeout=10)
 
 
-def _run_pi_once(prompt, *, cwd, output, model=None, effort=None, conversation=None,
-                 timeout=None, auto_approve=False, text_only=False, skills=(), skill_references=(), route=None, context_root=None, reply_timeout=900, acp_home=None):
+def check_options(prompt, *, timeout=None, auto_approve=False, text_only=False, reply_timeout=900, **_):
     if not prompt.strip():
         raise ValueError("Assignment is empty")
     if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
@@ -150,6 +149,10 @@ def _run_pi_once(prompt, *, cwd, output, model=None, effort=None, conversation=N
         raise ValueError("Text assistance cannot enable auto-approval")
     if not math.isfinite(reply_timeout) or reply_timeout <= 0:
         raise ValueError("reply_timeout must be finite and positive")
+
+
+def _run_pi_once(prompt, *, cwd, output, model=None, effort=None, conversation=None,
+                 timeout=None, auto_approve=False, text_only=False, skills=(), skill_references=(), route=None, context_root=None, reply_timeout=900, acp_home=None):
     route = route or load_route()
     selected_skills, skill_text, manifest = skill_bundle(skills, skill_references)
     cwd = Path(cwd).resolve(strict=True)
@@ -233,6 +236,8 @@ def _run_pi_once(prompt, *, cwd, output, model=None, effort=None, conversation=N
 
 
 def run_pi(prompt, **options):
+    # Reject bad arguments before reading the runner config or taking the session lock.
+    check_options(prompt, **options)
     route = load_route()
     rotation = route.get("rotation", {})
     from pi_accounts import AccountPool, select_candidate

@@ -1,6 +1,6 @@
 ---
 name: maintainer-review
-description: Review a design, patch series, or named subsystem as a long-term maintainer. Use for rigorous architecture review of APIs, state, concurrency, compatibility and migrations, including Linux kernel design. Read-only, grounded in subsystem evidence.
+description: Review a design, patch series, or named subsystem as a long-term maintainer. Use for rigorous architecture review of APIs, state, concurrency, compatibility and migrations, including Linux kernel design. Read-only, grounded in subsystem evidence. For a ranked list of module-deepening candidates, use codebase-design; for an ordinary diff, code-review; for an unimplemented approach's decision readiness, proposal-review.
 ---
 
 # Maintainer Review
@@ -37,6 +37,13 @@ When responding to review, read the original comments and their target revision.
 Separate questions, suggested designs, demonstrated defects, and style preferences.
 Check each consequential premise against the code or evidence; reviewer authority
 alone does not establish a race, hardware constraint, or need for a new mechanism.
+Treat comments as starting evidence, not the review boundary. If a revision changes
+state ownership, commit/error semantics or asynchronous recovery, reconstruct the affected
+operation from its real caller through the final consumer-visible state. Establish the
+call sequence and recovery obligations independently of the previous explanation and
+fixtures. Revisit earlier conclusions whose assumptions changed, including paths that
+the last comment did not mention; retain evidence for unaffected behavior. A local fix
+can close a comment while leaving the operation incorrect.
 
 For a disputed cause or workaround, establish when required state became valid and when
 it was first consumed, not just its final sampled value. Read later corrections before
@@ -71,8 +78,9 @@ rationale. Apply relevant questions without printing a defense for every local h
   adding a persistent knob or board quirk, compare correcting setup/order with a bounded
   workaround; neither requires an unrelated redesign.
 - **Layer and interface:** why does responsibility live here? What must callers learn or
-  coordinate? If a wrapper disappears, does its complexity vanish or spread to callers?
-  One caller or implementation can justify a useful invariant or meaningful test seam.
+  coordinate? When a wrapper or boundary is contested, apply the deletion and interface
+  tests in [codebase-design](../codebase-design/SKILL.md). One caller or implementation
+  can justify a useful invariant or meaningful test seam.
 - **State and lifetime:** identify the source of truth, creator, readers, mutators,
   synchronization, and destructor. What enforces the invariant through partial failure,
   cancellation, concurrency, and teardown? Cached state needs a validity rule;
@@ -99,14 +107,15 @@ rationale. Apply relevant questions without printing a defense for every local h
 - **Verification:** what observation would falsify the behavior or invariant? Check
   relevant failure, concurrency, and compatibility evidence. Tests of real internal
   invariants count; tests mirroring assignments or control flow provide little proof.
-  A synthetic input proves handling of that input, not its reachability. Match evidence
-  to the claimed revision, configuration, path and consumer-visible result. Ask for the
-  smallest check that resolves a decision; do not require hardware reproduction for a
-  defect already established by code, or repeat unrelated experiments after prose edits.
-  Ask whether the old path would pass a test offered as proof of the fix. A minimal
-  successful subset on one fixture does not justify removing established setup for other
-  supported modes. Review evidence needed for repair scope; leave experiment orchestration
-  to the pilot or implementation plan.
+  Before relying on a passing harness, apply the model-fidelity method in
+  [Evidence at review boundaries](references/review-evidence.md): real functions inside a harness
+  still inherit its assumptions at replaced boundaries. A synthetic input proves
+  handling of that input, not its reachability. Match evidence to the claimed revision,
+  configuration, path and consumer-visible result. Ask for the smallest check that
+  resolves a decision; do not require hardware reproduction for a defect established
+  by code, or repeat unrelated experiments after prose edits. A successful subset on
+  one fixture does not justify removing established setup for other supported modes.
+  Leave experiment orchestration to the pilot or implementation plan.
 
 For Linux work, apply [Linux kernel review](references/linux-kernel.md); otherwise use
 the project's domain contracts.
@@ -152,3 +161,6 @@ an investigation log is not the justification each individual patch needs.
 - A trial found neighboring lifetime bugs but missed an access after the final put in
   the requested function. Complete that function's ownership transitions and subsequent
   uses before broadening the review.
+- A qca8k revision fixed the previously reported restore error but missed a second CPU
+  callback rejecting an already committed MTU. The review inherited the fixture's
+  single-call assumption instead of reconstructing the whole operation.

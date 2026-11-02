@@ -14,16 +14,18 @@ information. A bounded change can be one work item with no new document. Detail 
 risk, ambiguity, coupling, and recovery needs, not task count. A plan covers one change.
 The product's expected shape belongs to the project's product spec (`docs/product.md`
 when present): reference it, and when this change alters that shape, make updating the
-spec part of the work.
+spec and its overview (`docs/overview.md`) part of the work. Its target structure and
+route belong to the project's blueprint (`docs/architecture.md` when present): name the
+milestone this change advances. A change that leaves the route, adds scaffolding the
+route does not list, or crosses modules or stages with no blueprint goes through
+`system-blueprint` before the plan.
 
 Planning alone does not authorize implementation, remote issues, or Git history changes.
-Honor implementation authority already supplied by the user. Keep any step that
-communicates with people or changes financial state separate from its preparation. Record
-existing authorization that covers the exact action, with its limits; mark any uncovered
-step **awaiting specific user authorization**, naming the approval it needs (recipient or
-destination, content or commitment, and any amount and terms) as its stop condition and
-release dependency. Broad execution authority and an approved plan do not cover it, and
-the mark carries into every handoff, delegated task, and automation.
+Honor implementation authority already supplied by the user. Outward actions (messages,
+commitments, payments) follow the global authorization rule; keep each such step separate
+from its preparation, record any existing authorization for that exact action, and mark
+an uncovered step **awaiting specific user authorization** with the approval it needs as
+its stop condition. The mark carries into every handoff, delegated task, and automation.
 
 ## Ground the plan
 
@@ -103,14 +105,17 @@ feasible concurrency; execution capacity decides how much is used.
 
 For each consequential acceptance claim, name its check and pass/fail rule, plus the
 smallest violating case the rule must reject while unrelated conditions stay healthy; a
-log or a test count is not this proof. For asynchronous or sampled observations, define a
+log or a test count is not this proof. Prove each rule once, where a new or automated
+check could pass vacuously; when an existing receipt, gate, or earlier item already
+proved a fact, cite it instead of repeating the proof per batch or item. For asynchronous or sampled observations, define a
 valid sample and the required coverage. Missing coverage stays unverified, not passed.
 For a defect, prefer a regression check that fails before the fix when practical, without
 imposing test-first order or per-item commits. Distinguish planned checks from commands
 actually run.
 
 For multi-session execution, the plan records accepted results, pending joins, and the
-next ready item; a project map links to the plan instead of restating it. Add other
+next ready item, keeping it current: completed or superseded records move to a done file beside the
+plan (for example `DONE.md`) instead of being deleted, so later write-ups can use them; a project map links to the plan instead of restating it. Add other
 reports or ledgers only when the user or repository asks.
 
 ## Check once, then hand off
@@ -132,6 +137,9 @@ round; steps awaiting specific authorization still wait.
 - A plan promised per-event checks while its execution specification checked only the
   final state. Internally consistent instructions and tests can still miss the original
   goal; test a violating case.
+- A storage-cleanup plan demanded a violating case, a restore sample and a regenerated
+  self-tested list for every deletion batch, although the backup receipt and the first
+  batch had already proved them; the user called it over-engineered.
 - This skill grew by appending incident rules until planning, authorization,
   verification, and delegation shared one file. Keep cross-cutting rules with their owner;
   record an incident here as one Lesson unless the general rule changes.

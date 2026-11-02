@@ -10,6 +10,13 @@ import sys
 
 from pi_transport import run_pi
 
+ACP14_HINT = ("Provider 0.1.15 with ACP 1.4 needs a local provider compatibility patch "
+              "(see references/pi-setup.md).")
+
+
+def explain(error):
+    return f"{error}. {ACP14_HINT}" if "did not confirm the requested model selection" in error else error
+
 
 def run(options):
     prompt = options.prompt_file.read_text(encoding="utf-8-sig")
@@ -55,7 +62,7 @@ def main():
         print(json.dumps(run(options), ensure_ascii=False))
         return 0
     except (OSError, ValueError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
-        print(json.dumps({"invocation_complete": False, "error": str(exc) or type(exc).__name__}, ensure_ascii=False))
+        print(json.dumps({"invocation_complete": False, "error": explain(str(exc) or type(exc).__name__)}, ensure_ascii=False))
         return 1
 
 

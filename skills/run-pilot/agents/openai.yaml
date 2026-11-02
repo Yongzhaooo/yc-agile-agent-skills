@@ -1,4 +1,4 @@
 interface:
   display_name: "Run Pilot"
   short_description: "Run resumable, reversible feasibility pilots"
-  default_prompt: "Use $run-pilot to run the bounded feasibility check, keep a Pilot Card or a resumable pilot.md as needed, and stop at the evidence."
+  default_prompt: "Use $run-pilot to run the bounded feasibility check, keep a short conversation record or a resumable pilot.md as needed, and stop at the evidence."

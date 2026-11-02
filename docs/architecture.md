@@ -9,7 +9,7 @@ Product spec: [product.md](product.md)
 - **`tests/`**：`agy-assist`、`agy-execution`（含 Pi 账号、后台、对话）与 `wayfinder` 检查脚本的离线测试，使用 `unittest` / `pytest`，不调用模型。
 - **发布面**：`README.md`、`README.en.md`（内容一致）、`THIRD_PARTY_NOTICES.md`、`LICENSE`（MIT）。分类与来源列在 README 中维护。
 - **State ownership**：skill 内容的权威在 MyAgents（源码仓库）；本仓库只拥有"选择了哪些 skill、去标识后的公开文本、README 与来源声明"。安装后的运行时副本归使用者。
-- **与 MyAgents 的重叠（明确）**：`skills/` 中约 20 个 skill 与 MyAgents `skills/shared`、`skills/codex` 同名，AGY 两项对应 MyAgents 的 `pi-agy-*`。这是有意的"精选公开副本"，不是第二个源码权威；但当前没有机制检查漂移。2026-10-15 对比（忽略换行）：20 个同名 SKILL.md 中 11 个仅差 MyAgents 私有 frontmatter（`targets`/`install_mode`），约 9 个有正文差异（bounded-filesystem-cleanup-safety、local-ci、plan-work、wayfinder、maintainer-review、claude-delegation、handoff、codebase-design、codex-delegation）。
+- **与 MyAgents 的重叠（明确）**：除 `route-work`（外部贡献，归本仓库）外，21 个 skill 对应 MyAgents `skills/shared`、`skills/codex`、`skills/claude` 中的同名 skill，AGY 两项对应 MyAgents 的 `pi-agy-*`。这是有意的"精选公开副本"，不是第二个源码权威；但当前没有机制检查漂移。2026-11-02 已从 MyAgents `a27a0f6` 同步，剩余差异应只有有意去标识（私有 frontmatter、改名、私有引用改写）。
 - 数据流（proposed 的形式化）：MyAgents 已审阅源码 → 人工精选与去标识 → 本仓库 → `npx skills add` → 使用者运行时。反向无自动流。
 
 ## Approach
@@ -25,7 +25,7 @@ Product spec: [product.md](product.md)
 
 - **M0 现状（working）**：22 个 skill、双语 README、来源声明与离线测试已就位；最近同步记录见 README 更新记录。
 - **M1 漂移盘点（proposed）**：逐 skill 与 MyAgents 对比，标注"有意去标识 / 应同步 / 应回流"。验收：差异清单对应到每个字节不同的 skill；只读。
-- **M2 同步规则落文（proposed）**：把去标识与同步步骤写进 AGENTS.md 或 docs，注明取自 MyAgents 的提交。验收：下一次更新可按文档重复执行。
+- **M2 同步规则落文（done 2026-11-02）**：同步步骤已写入 AGENTS.md；取自的 MyAgents 提交记录在 README 更新记录。
 - **M3 可选自动化（proposed，取决于决定）**：仅在选定 B 后设计。
 - 不可逆点：推送到公开 GitHub 仓库并被他人安装；发布前必须检查无公司内部信息，且在用户授权下进行。
 - 临时脚手架：无。

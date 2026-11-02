@@ -13,7 +13,7 @@ Updated: `YYYY-MM-DD`
 - Selected slice: `<sections / acceptance IDs / bounded behavior>`
 - Separately gated actions: `<model calls / production / remote / irreversible>`
 
-## Pilot Card
+## Experiment Plan
 
 - Hypothesis: `<one testable claim>`
 - Control: `<current behavior>`

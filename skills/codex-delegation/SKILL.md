@@ -27,8 +27,8 @@ for the specified model; never infer a global mode from that choice.
 Use the live `spawn_agent` schema and current routing configuration. Honor an explicit
 user-selected route exactly; if unavailable, report the failure rather than substituting
 silently. If no configured route fits, keep the work in the main thread; do not add a fallback.
-Read `Codex delegation routes` in the configured global instructions for concrete bindings
-(canonical source: `configs/codex/delegation-hotset/AGENTS.md`). Routing does not
+Read `Codex delegation` in the configured global instructions for concrete bindings.
+Routing does not
 change the main model; do not probe or require a main-model switch unless the user made
 that exact setting a prerequisite. Check a required main binding against reliable session
 metadata or the user's stated setting; report a mismatch, and distinguish unverified
@@ -52,7 +52,12 @@ application task only when the user requests one.
 Delegate only when independent work, specialized evidence or protecting the main context
 outweighs handoff cost. Keep atomic, serially blocked or duplicate work local. Match the
 child count to ready independent work and live limits; parallel writers need disjoint
-ownership. Do not add extra agents to an explicitly bounded request.
+ownership or isolated workspaces. Do not add extra agents to an explicitly bounded request.
+When scratch files are needed, give each writer a private location and name shared runtime
+paths that are read-only for it. Before running an unfamiliar script that can delete or
+rebuild state, read its body and verify its resolved targets against the assignment.
+Mutation of shared state requires explicit write ownership and a matching owner marker
+or the project's existing ownership check. Children must preserve other writers' changes.
 
 ## Provide a sufficient capsule
 
@@ -67,7 +72,8 @@ accept the parent model/effort it forces. A smaller fork needs enough context to
 - **Outcome and context:** exact deliverable/question, why it matters, settled decisions,
   verified findings, relevant attempts, and remaining unknowns.
 - **Inputs:** working directory, relevant instructions, source sections/symbols and
-  necessary excerpts or accepted upstream evidence. Distinguish facts from hypotheses.
+  necessary excerpts or accepted upstream evidence; base revision when creating a branch
+  or isolated checkout. Distinguish facts from hypotheses.
 - **Boundary:** role, allowed reads/writes/commands, non-goals, concurrent owners and
   decisions reserved for the parent. State that further delegation is prohibited.
 - **Acceptance:** observable evidence, focused checks, stop conditions and return shape.
@@ -97,10 +103,33 @@ and prior evidence. Ask for a recommendation, counterargument, uncertainty and w
 change the answer. Advice is read-only and leaves decisions with the parent.
 
 Reuse a suitable child for a related follow-up; send changed facts, accepted/rejected
-results and the current boundary. Refresh the brief for unrelated work or stale context.
+results and the current boundary. For a completed phase with large or stale context,
+prefer a fresh child with a compact handoff for the next independent assignment, within
+the selected route and count. This does not authorize replacing a failed child.
 If a follow-up changes acceptance or execution conditions, identify the affected source
 revision or section and update the brief and relevant checks together. Reassess affected
 recovery assumptions; a workflow change does not inherit proof from its predecessor.
+
+## Keep long-running work event-driven
+
+Use a background job only when the host provides a durable handle, completion or failure
+notification, and a supported way to resume acceptance. Record that handle, output
+location and owner in the handoff before the child yields. Otherwise retain a responsible
+waiter using the native bounded wait; do not invent a watcher or promise an unsupported
+wakeup. Required work remains pending while its background process runs.
+
+Children report a reserved decision, blocker, failure or completed result. Avoid repeated
+"still running" messages and acknowledgements that add no evidence. A child-turn completion
+notification is not job completion: consult the recorded job state only when acceptance
+or intervention needs it. In Codex, `send_message` does not start an idle child;
+`followup_task` does. Use the live schema and resume only for actionable work.
+
+For a long assignment that exposed a reusable failure or substantial avoidable cost,
+include a short retrospective in its final return: at most five proposals naming the
+current skill section, observed incident, proposed wording and expected effect. The child
+reads the relevant text and edits nothing. Do not wake a completed child solely for a
+routine retrospective. The parent checks whether each proposal generalizes and routes
+accepted changes through the skill-authoring workflow within the user's authorization.
 
 ## Wait and accept
 
@@ -118,8 +147,9 @@ follow-up unless the host supports resumption; close accepted children only thro
 available native close operation.
 
 Require `pass`, `partial`, `blocked` or `needs_context`, plus the result and source
-references, changed/unexpected paths, actual check results, unknowns and recovery point.
-The child reports completion or a blocker without being prompted.
+references, changed/unexpected paths, actual check results, required checks not run and
+why, unknowns and recovery point. The child reports completion or a blocker without
+being prompted; an unrun required check cannot support `pass`.
 
 Check against the original requirement as well as the assigned outcome and boundary;
 the parent may have weakened the brief. Inspect underlying evidence when checks
@@ -140,7 +170,8 @@ also return to the root for diagnosis and completion. Do not retry the failed ch
 or cascade through model routes. A distinct unresolved decision may receive configured
 read-only expert advice after local diagnosis; this does not reassign the failed task.
 
-Report accepted evidence and material unresolved issues. Do not add reports, ledgers,
+Summarize accepted evidence and material unresolved issues rather than forwarding the
+whole child report. Do not add reports, ledgers,
 hashes or extra review agents unless the task or repository requires them.
 
 ## Lessons
@@ -149,3 +180,7 @@ hashes or extra review agents unless the task or repository requires them.
   must not block it, even inside a longer task.
 - A child faithfully implemented a weakened parent brief and its tests passed. Check
   acceptance against the source at dispatch and return, including parent-introduced drift.
+- Claude delegation's shared-scratch incident showed that disjoint source files alone
+  do not protect frozen runtime state; scratch and script targets also need ownership.
+- Claude's long-running children accumulated large contexts and repeated status wakes.
+  Transfer the event-driven handoff, while checking Codex's own wake and wait semantics.

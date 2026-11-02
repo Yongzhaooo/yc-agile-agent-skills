@@ -15,8 +15,10 @@ docs first; extend them rather than adding a parallel pipeline.
 - **One entry script** (for example `scripts/ci.ps1` or `scripts/ci.sh`) that people and
   hooks both call. Tiers are flags, not separate scripts: a fast tier (build + unit tests,
   minutes) and a full tier (adds integration, device or UI tests). It finds the
-  toolchain itself, fails with a fix-it message when something is missing, and writes logs,
-  screenshots and artifacts under an ignored build directory.
+  toolchain itself and checks every tier's tool inputs (build tool, dependency cache) at start,
+  so a missing tool fails in seconds with a fix-it message rather than after the long steps. It
+  writes logs, screenshots and artifacts under an ignored build directory. The docs give each
+  tier's measured duration; update it when checks are added, since agents budget waits from it.
 - **Explicit test target.** Device or service tests run only against a named, isolated
   target (a dedicated emulator, container or test database) with isolated app data. The
   script refuses anything else; never point it at a personal device or production data.
@@ -54,7 +56,10 @@ remotely. Remote CI cannot see the local stamp, so this split assumes the people
 to main run the hooks and do not bypass them; for a team without that guarantee, keep
 unit tests on main pushes too. Keep documentation-only commits on the repository's
 existing skip convention (such as `[skip ci]`). After a green remote run, do not add more
-local runs for the same content.
+local runs for the same content. Before merging a branch or tagging a release, read its
+recent remote CI results as well as the local run. A commit that deletes checks the
+workflow still calls keeps the branch red unnoticed; restore or replace that coverage
+instead of dropping the workflow step.
 
 On a private Forgejo (or similar self-hosted) server, keep execution off the code host:
 the server stores Git and artifacts, and a dedicated compute machine runs the runner under
@@ -67,6 +72,11 @@ changing such a runner or workflow.
 
 ## Running it
 
+- **One tier, once, on the content being accepted.** Tiers nest, so climbing fast -> full on the same
+  commit repeats the fast tier: go straight to the highest tier the decision needs. While a fix is
+  still changing, run only the narrow checks for what it touches and leave the tier for the candidate;
+  hooks still run what they run. When an agent points the pipeline at a custom root (a different
+  runtime, toolchain or data directory), first confirm that root carries what the late steps need.
 - Start one full run and let it finish. Wait on the process; don't poll it with new runs.
 - **Do not edit the working tree while a run is going.** Edits mix into what is being
   tested and invalidate the stamp. Edit outside the tree (other repositories, scratch

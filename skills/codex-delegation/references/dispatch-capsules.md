@@ -12,16 +12,20 @@ Why/current state: [parent goal and why this result is needed].
 Known: [verified facts and settled decisions]. Unknown: [open questions].
 Inputs: [working directory; relevant instructions; source paths/sections/symbols;
 necessary excerpts; accepted upstream findings; environment/check commands].
+Branch/checkout, if needed: [base revision]. Scratch, if needed: [private location].
 Boundary: read [scope]; write [paths or none]; preserve [behavior/contracts].
-Exclude [non-goals]. Parent owns [reserved decisions]; concurrent work is [scope].
+Exclude [non-goals]; shared runtime paths are [read-only paths or owned outputs].
+Parent owns [reserved decisions]; concurrent work is [scope].
 Acceptance: [observable evidence]; validate with [focused command and expectation].
 Stop: return needs_context before dependent work if [missing fact or decision];
 return blocked/partial with evidence if execution cannot complete. No wider search,
 implementation, external effects or additional agents outside this assignment.
 Return: status, result with source references, changed paths, actual checks/results,
-unknowns and recovery point. Report completion or a blocker without being prompted.
+required checks not run and why, unknowns and recovery point.
+Report completion or a blocker without being prompted.
 Route: [model, effort, required skill; existing mode if applicable]; leaf only.
 Timing: [estimated window]; [event wait/poll budget].
+Background job, if supported: [durable handle, output, owner, notification/resume path].
 ```
 
 A hypothetical economical-worker brief, with actual paths filled in at dispatch:

@@ -46,7 +46,7 @@
 | 实施 | `codex-delegation` | 原创 | Codex 派发、接续或验收有边界的子任务；主线程保留决策与整合。 | `$codex-delegation 划分这项迁移的并行写入边界，保留原始验收条件并定义回传证据。` |
 | 实施 | `claude-delegation` | 原创 | Claude Code 使用内置 Agent 工具委派有边界的工作，按全局配置路由。 | `在 Claude Code 中使用 claude-delegation，明确子任务归属、验收证据和主线程保留的决策。` |
 | 实施 | `agy-execution` | 原创 | 把实现与测试交给 Pi + Antigravity ACP 执行，由主 Agent 划定范围并独立验收交付。 | `$agy-execution 让 AGY 在这个目录实现并测试该修复，我来验收。` |
-| 实施 | `codebase-design` | 改编 | 设计模块边界、公共接口和可测试的依赖关系；为设计或审查提供判断标准。 | `$codebase-design 看看这组模块是否隐藏了足够的复杂性，哪些边界值得简化。` |
+| 实施 | `codebase-design` | 改编 | 设计模块边界、公共接口和可测试的依赖关系；为设计或审查提供判断标准；明确要求时只读巡检代码库，返回按优先级排列的模块加深候选。 | `$codebase-design 看看这组模块是否隐藏了足够的复杂性，哪些边界值得简化。` |
 | 验证 | `test-verification` | 原创 | 交付代码前，选择贴近改动的测试并说明证据与缺口。 | `$test-verification 验证这次修复，先运行最相关的检查，说明还有什么没验证。` |
 | 审查 | `code-review` | 改编 | 对指定基线以来的变更，分别核对仓库规范和原始需求。 | `$code-review 审查 main 以来的变更，只报告有依据的问题，不改代码。` |
 | 审查 | `maintainer-review` | 原创 | 以长期维护者视角审查设计、补丁系列或子系统：接口、状态、并发、兼容和迁移，含 Linux 内核。 | `$maintainer-review 从长期维护角度审查这组补丁的接口和生命周期设计。` |
@@ -57,9 +57,7 @@
 
 | Skill | 来源 | 何时使用 | 简单用法 |
 | --- | --- | --- | --- |
-| `agy-assist` | 原创 | 通过 Pi + Antigravity ACP 将有边界的阅读、润色、文本清洗或第二意见交给 Antigravity，由主 Agent 核验。 | `$agy-assist 阅读这份材料，列出有来源依据的结论和未确定事项。` |
-| `improve-codebase-architecture` | 改编 | 只审查架构摩擦，返回有证据的改进候选，不直接修改代码。 | `$improve-codebase-architecture 找出订单模块最值得先处理的结构性摩擦。` |
-| `bounded-filesystem-cleanup-safety` | 原创 | 清理会物理删除或破坏性移动文件、目录或不明确边界的数据。 | `$bounded-filesystem-cleanup-safety 检查这个清理范围是否可以安全执行。` |
+| `agy-assist` | 原创 | 用户明确要求时，通过 Pi + Antigravity ACP 将有边界的阅读、润色、文本清洗或对给定文本的第二意见交给 Antigravity，由主 Agent 核验。 | `$agy-assist 阅读这份材料，列出有来源依据的结论和未确定事项。` |
 | `local-ci` | 原创 | 建立、运行与维护仓库本地 CI（单入口脚本、fast/full 分层、pass-stamp 避免重复运行、git hooks 与远程 CI 分工）。 | `$local-ci 检查或设置本地 CI 脚本与 pre-push 钩子，并在发布前运行完整验证。` |
 | `github-release-recovery` | 原创 | 标签、Actions artifact 和 GitHub Release 状态不一致或发布流程失败时，分层诊断并恢复可复现发布。 | `$github-release-recovery 检查这个 tag 为什么没有生成可下载的 Release。` |
 | `clean-action` | 原创 | 仅在用户明确调用时，压缩当前任务的执行路径并在完成后停止。 | `$clean-action 按最短可验证路径完成这个修复。` |
@@ -120,7 +118,7 @@ npx skills update repo-map
 
 本仓库只精选可分享的通用工作流；没有打包我的全部已安装技能、官方内置技能、账号集成或本机诊断配置。
 
-委派技能按运行时选择：Codex 安装 `codex-delegation`，Claude Code 安装 `claude-delegation`，不要将两个版本当作同一宿主的默认规则。若以前安装了本仓库的 `delegation-policy`，请用对应版本替换旧安装，避免两套指令同时生效。安装技能不会创建模型路由；请在全局指令的 `Codex delegation routes` 或 `Claude delegation routes` 中维护自己的路由。
+委派技能按运行时选择：Codex 安装 `codex-delegation`，Claude Code 安装 `claude-delegation`，不要将两个版本当作同一宿主的默认规则。若以前安装了本仓库的 `delegation-policy`，请用对应版本替换旧安装，避免两套指令同时生效。安装技能不会创建模型路由；请在全局指令的 `Codex delegation` 或 `Claude delegation routes` 章节中维护自己的路由。
 
 ### AGY Assist 与 Execution：Pi 配置
 
@@ -130,9 +128,9 @@ Assist 用于文本任务，Execution 用于实现和测试。模型从本机路
 
 ```bash
 npx skills@latest add Yongzhaooo/yc-agile-agent-skills --skill agy-assist --skill agy-execution
-npm install -g @earendil-works/pi-coding-agent@1.1.0
-pi install npm:pi-antigravity-acp-provider@0.1.14
 ```
+
+Pi 1.1.0 与 provider 0.1.14 需装在固定兄弟包版本的独立 prefix 中（直接 `npm install -g` 会拉到不兼容的 1.2.x 兄弟包），步骤见下方配置文档。
 
 安装后在 Pi 中执行 `/login antigravity-acp`，选择 Google 并完成浏览器登录；先将
 `/antigravity-acp permissions default` 设好，再用 `/model` 选可用模型。首次会下载
@@ -236,7 +234,7 @@ Stop That Shit 要按实际任务选择模式，例如 `$stop-that-shit review -
 
 本仓库以 MIT License 发布。MyAgents 是我的个人技能源仓库，这里是经过选择、去除部署元数据的公开分享版；更新从已审阅的源码整理，不直接镜像运行时目录。
 
-**原创**（我自己编写）：`repo-map`、`proposal-review`、`maintainer-review`、`product-spec`、`codex-delegation`、`claude-delegation`、`agy-assist`、`agy-execution`、`test-verification`、`bounded-filesystem-cleanup-safety`、`github-release-recovery`、`clean-action`。
+**原创**（我自己编写）：`repo-map`、`proposal-review`、`maintainer-review`、`product-spec`、`system-blueprint`、`codex-delegation`、`claude-delegation`、`agy-assist`、`agy-execution`、`test-verification`、`local-ci`、`github-release-recovery`、`clean-action`、`magazine-check-and-write`。
 
 **贡献**（由其他贡献者编写，未复制第三方内容）：`route-work`。
 
@@ -244,8 +242,8 @@ Stop That Shit 要按实际任务选择模式，例如 `$stop-that-shit review -
 
 | Skill | 上游 | 主要修改 |
 | --- | --- | --- |
-| `grilling`、`run-pilot`、`wayfinder`、`code-review`、`codebase-design`、`improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | 精简流程、去除固定工具依赖、按风险分配验证；`wayfinder` 改为本地项目地图并附带阅读预算检查。 |
-| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | 基本保留上游正文，只调整元数据。 |
+| `grilling`、`run-pilot`、`wayfinder`、`code-review`、`codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | 精简流程、去除固定工具依赖、按风险分配验证；`wayfinder` 改为本地项目地图并附带阅读预算检查；`codebase-design` 合并了上游 `improve-codebase-architecture`。 |
+| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | 采用上游临时目录规则，补充保存位置、HEAD／工作区状态和已验证／未验证区分；Codex 中仅显式调用。 |
 | `plan-work` | [mattpocock/skills](https://github.com/mattpocock/skills)，另参考 [obra/superpowers](https://github.com/obra/superpowers) 的 `writing-plans` | 补充具体接口、验收证据、执行依赖和人际沟通／财务操作的单独授权。 |
 
 改编的 skills 会持续跟踪上游：每个 skill 参照的上游版本、修改说明和版权声明记录在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。上游有值得采纳的更新时，我会审阅后合并并更新记录，而不是直接覆盖本地修改。
@@ -254,6 +252,7 @@ AGY 配套的 Pi、Antigravity ACP provider 和 `agy-profile` 是独立的第三
 
 ## 更新记录
 
+- 2026-11-02：从 MyAgents `a27a0f6` 同步正文落后的 skills（含 `agy-*` 共享的 `references/pi-setup.md`）。移除源仓库已退役的 `improve-codebase-architecture`（并入 `codebase-design`）和 `bounded-filesystem-cleanup-safety`（删除安全规则已移入未公开的清理流程）；`clean-action`、`handoff` 在 Codex 中改为仅显式调用。
 - 2026-10-12：新增 `proposal-review` 与 `maintainer-review`（取自 MyAgents `0d290ba`）。仓库更名为 `yc-agile-agent-skills`，增加英文 README，并标明每个 skill 是原创还是改编。同步规划工作流：新增 `product-spec`，用 `docs/product.md` 保存产品当前应有的行为；`plan-work` 负责一次变更的实施计划，`run-pilot` 停在试验证据。`wayfinder` 附带阅读预算检查脚本，安装 skill 不会自动注册 Agent hooks。
 - 2026-10-11：`agy-assist` 与 `agy-execution` 已迁移到 Pi + Antigravity ACP，支持主线程传入上下文摘要、Codex／Claude Skills、精确会话续接和运行中的双向问答；可读项目 Wayfinder／Bench，Windows 可选启用额度耗尽后的自动切号。AGY 分享版取自 MyAgents `37c84eb`。
 - 2026-10-03：更新 `wayfinder`，将旧 `delegation-policy` 替换为 `codex-delegation` 和 `claude-delegation`（取自 MyAgents `16def2a`）。模型路由由使用者的全局配置提供，未配置或工具无法表达时保留在主线程，不自动降级。

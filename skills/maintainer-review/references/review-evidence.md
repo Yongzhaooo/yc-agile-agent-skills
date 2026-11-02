@@ -13,7 +13,17 @@ publish the decisive evidence and gaps, not a filled-out template for every patc
 | A state change reaches a consumer | Old/new states, notification gate, scheduling/coalescing, consumer callback and externally visible action. Include unchanged-state updates and failure recovery when relevant. |
 | Failure preserves the contract | Track the error value and any state already changed through callers, rollback and retry. Identify what remains valid if rollback itself fails; do not assume returning an error restores state. |
 | An existing interface remains compatible | Affected callers/modes, meaning and encoding before/after, and migration or fallback behavior. Include old users of shared code, not only the new caller. |
-| Validation supports acceptance | Exact revision/configuration, exercised path, assertion or observable outcome, and limits. Name the smallest missing observation that could change the verdict. |
+| Validation supports acceptance | Exact revision/configuration, exercised path, assertion or observable outcome, and limits. Establish the fidelity of substituted boundaries before relying on the harness result, as described below. Name the smallest missing observation that could change the verdict. |
+
+When a test replaces part of the path with a mock, stub or extracted model, compare
+the replaced behavior with the target implementation or authoritative interface contract.
+Focus on assumptions that can change the verdict: a fake may sanitize values the real
+callee accepts unchanged, invoke a callback fewer times, or supply rollback or completion
+guarantees the real path lacks. Extracting real functions does not validate the boundaries
+around them. Prefer keeping the decisive caller or adapter real; otherwise exercise the
+smallest distinguishing case against both the substitute and its reference. A contract
+established directly from source can also justify the substitution. If that evidence is
+unavailable, limit the claim to the modeled behavior and name the missing guarantee.
 
 Try to falsify consequential claims using supported inputs and actual callers. Check
 whether existing locks, ownership or API guarantees defeat the suspected failure before

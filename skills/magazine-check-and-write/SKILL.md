@@ -125,7 +125,7 @@ bench --import-markdown <file>.md --project global --source-key <bilibili-BVid|n
 bench --sync
 ```
 
-Check `bench --status <ID>` reports `indexed`; follow `bench-workflow` when present.
+Check `bench --status <ID>` reports `indexed`.
 Do not use `bench ob`: it keys records on the local file path and duplicates across devices.
 
 ## Lessons

@@ -16,7 +16,8 @@ as work. A short task can be a few sentences; expand only the stage being execut
 2. For status, report as described in Report for the reader. For a selected task, follow
    only its relevant recovery links and decisions.
 3. Flag drift: duplicate entries, missing recovery evidence, a summary that conflicts
-   with its owning evidence, entries that carry evidence dumps instead of state, and
+   with its owning evidence, an overview (`docs/overview.md`) that contradicts the spec or
+   blueprint, entries that carry evidence dumps instead of state, and
    history that no longer affects recovery or selection. A map lacking the newer fields
    stays readable; missing format alone is not drift. Check current owning evidence
    before resuming or claiming completion; a draft or historical spec does not prove
@@ -32,15 +33,14 @@ Return material changes to the outcome, scope, or commitments to the user.
 
 ## State contract
 
-Preserve these headings for existing maps and Board consumers; omit empty sections.
-Place the inline fields before the first `##` heading with a blank line after each;
-Board reads the outcome until the first blank line or heading.
+Preserve these headings for existing maps; omit empty sections.
+Place the inline fields before the first `##` heading with a blank line after each.
 
 - `**Project outcome:**` — the durable result and what counts as done. For ongoing
   maintenance, state the service goal and the result this round can finish; do not
   invent an end date for the whole project. When the project keeps a product spec
-  (`docs/product.md` or an equivalent authority), link its actual path here; the spec
-  holds the detailed expected shape.
+  (`docs/product.md` or an equivalent authority), link its actual path and the reader
+  overview (`docs/overview.md`) here; the spec holds the detailed expected shape.
 - `**Current answer:**` — a short summary of where the outcome stands: results reached,
   key gaps, what the claim rests on, and an as-of date where timing matters. It may link
   owning evidence directly rather than only the entries below.
@@ -117,7 +117,9 @@ Choose only what the selected task's unresolved question needs:
 - Feasibility evidence: run-pilot when an experiment is authorized.
 - The product's expected shape changed or needs writing down: product-spec.
 - A durable plan or change specification for settled choices: plan-work.
-- Existing patch: code-review; complexity alone: ponytail-review.
+- Existing patch: code-review. For complexity alone, use the review skill from the
+  installed complete Ponytail plugin (resolve its host-qualified name from the live
+  skill catalog); if unavailable, use code-review.
 - Sufficiently clear, already-authorized work: continue directly.
 
 These are navigation hints, not a pipeline; use available capabilities when a named
@@ -142,12 +144,17 @@ owning artifact's gates and evidence.
 The map has a reading budget: about 3000 estimated tokens unless the map declares
 `<!-- wayfinder-budget: N -->`. A change may not grow an over-budget map or paste logs,
 stack traces, or long code blocks into it. `scripts/wayfinder_check.py [path]` reports
-both against git HEAD; agent hooks run it at turn end against the map as the turn began.
-If a hook reports growth this turn did not make, say so and stop. When it blocks, compact
-by replacing entries and moving history to its owner or `docs/wayfinder-done.md`; do not
-raise the budget just to pass.
+both against git HEAD; where the host hook is installed, it runs at turn end against the
+map as the turn began.
+If a hook reports growth this turn did not make, say so and stop. When it blocks, that
+authorizes restructuring the whole map, not trimming just enough to pass: reread every
+section, move finished or superseded entries to their owner or `docs/wayfinder-done.md`,
+merge duplicates, cut entries to state, next step and link, and rewrite Current answer,
+focus and milestones that no longer match. Leave room for several later updates instead
+of landing just under the limit. Keep other sessions' claims and every current recovery
+pointer, and do not raise the budget just to pass.
 
 Retain entries that enable a current recovery or selection decision. Remove superseded
 pointers after checking their owners, preserving unresolved claims. Prune Done once its
 evidence is retained in existing records. Do not delete source artifacts or create an
-archive/ledger for each pass. Broader map cleanup is a separate requested task.
+archive/ledger for each pass. Outside a budget block, broader map cleanup is a separate requested task.

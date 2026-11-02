@@ -5,8 +5,8 @@
 Written by the repository author; no third-party skill content:
 `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `system-blueprint`,
 `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`,
-`test-verification`, `local-ci`, `bounded-filesystem-cleanup-safety`,
-`github-release-recovery`, `clean-action`.
+`test-verification`, `local-ci`, `github-release-recovery`, `clean-action`,
+`magazine-check-and-write`.
 
 ## Contributed skills
 
@@ -21,11 +21,10 @@ The following skills are personally adapted from the MIT-licensed
 
 | Skills | Upstream revision | Adaptation |
 | --- | --- | --- |
-| `grilling`, `run-pilot`, `plan-work` | `9603c1cc8118d08bc1b3bf34cf714f62178dea3b` | Personal workflow adaptation; bounded experiments and proportional planning. Synchronized from MyAgents `0d290ba`; `grilling` also adopts prerequisite handling from upstream `49dd158d1076134a641b33efb035946536778336`. |
-| `wayfinder` | `9603c1cc8118d08bc1b3bf34cf714f62178dea3b` | Simplified to a local project map; adds outcome, current answer, focus and optional milestones, reader-first reports with dated evidence, route reassessment without granting execution authority, and a reading-budget checker. Sharing copy synchronized from MyAgents `0d290ba`. |
-| `code-review`, `codebase-design` | `6654f6b60cd9d5be8b54c6fafe44346dabeb3b76` | Retained standards/spec review and module design guidance; removed mandatory delegation and assumed project tools. |
-| `handoff` | `2ab958093e83e0ec752e6c1c5932da465bf23e0c` | Removed upstream `argument-hint` and implicit-invocation metadata, added Claude compatibility in MyAgents, and otherwise kept the upstream handoff body. The public copy also omits deployment metadata. |
-| `improve-codebase-architecture` | `6654f6b60cd9d5be8b54c6fafe44346dabeb3b76` | Kept evidence-based architectural analysis while making delegation and visuals optional and removing assumed project-specific companion skills and workflows. |
+| `grilling`, `run-pilot`, `plan-work` | `9603c1cc8118d08bc1b3bf34cf714f62178dea3b` | Personal workflow adaptation; bounded experiments and proportional planning. Synchronized from MyAgents `a27a0f6`; `grilling` also adopts prerequisite handling from upstream `49dd158d1076134a641b33efb035946536778336`. |
+| `wayfinder` | `9603c1cc8118d08bc1b3bf34cf714f62178dea3b` | Simplified to a local project map; adds outcome, current answer, focus and optional milestones, reader-first reports with dated evidence, route reassessment without granting execution authority, and a reading-budget checker. Sharing copy synchronized from MyAgents `a27a0f6`. |
+| `code-review`, `codebase-design` | `6654f6b60cd9d5be8b54c6fafe44346dabeb3b76` | Retained standards/spec review and module design guidance; removed mandatory delegation and assumed project tools. `codebase-design` also absorbs upstream `improve-codebase-architecture` (same revision) as an explicit read-only deepening inspection. |
+| `handoff` | `5beb35b040e3de97e54fa9e386d7e42d15c295c2` | Removed upstream `argument-hint` and implicit-invocation metadata (Codex: `allow_implicit_invocation: false`), adopted upstream temp-dir resolution, and added save location, HEAD/status and verified-versus-unverified guidance. The public copy also omits deployment metadata. |
 
 `plan-work` also draws on
 [`writing-plans`](https://github.com/obra/superpowers/blob/8ca22dba9a94f28898bbce59f2537ff4d87c747d/skills/writing-plans/SKILL.md)

@@ -46,7 +46,7 @@ Across sessions ─> $wayfinder (resume a long-running project) / $handoff (hand
 | Implement | `codex-delegation` | Original | Codex dispatches, resumes, or accepts bounded subtasks while the main thread keeps decisions and integration. | `$codex-delegation Split this migration into parallel write scopes, keep the original acceptance criteria, and define the evidence to return.` |
 | Implement | `claude-delegation` | Original | Claude Code delegates bounded work through its built-in Agent tool, routed by global configuration. | `In Claude Code, use claude-delegation to define subtask ownership, acceptance evidence, and the decisions the main thread keeps.` |
 | Implement | `agy-execution` | Original | Hand implementation and testing to Pi + Antigravity ACP; the main agent sets the scope and independently accepts the result. | `$agy-execution Have AGY implement and test this fix in this directory; I will review it.` |
-| Implement | `codebase-design` | Adapted | Design module boundaries, public interfaces, and testable dependencies; supplies criteria for design or review. | `$codebase-design Check whether these modules hide enough complexity and which boundaries are worth simplifying.` |
+| Implement | `codebase-design` | Adapted | Design module boundaries, public interfaces, and testable dependencies; supplies criteria for design or review; on explicit request, inspects a codebase read-only and returns prioritized module-deepening candidates. | `$codebase-design Check whether these modules hide enough complexity and which boundaries are worth simplifying.` |
 | Verify | `test-verification` | Original | Before delivering code, choose the tests closest to the change and state the evidence and the gaps. | `$test-verification Verify this fix, run the most relevant checks first, and say what remains unverified.` |
 | Review | `code-review` | Adapted | Check changes since a given baseline against repository standards and the original requirements, separately. | `$code-review Review the changes since main. Report only supported problems and do not edit code.` |
 | Review | `maintainer-review` | Original | Review a design, patch series, or subsystem as a long-term maintainer: interfaces, state, concurrency, compatibility, and migrations, including the Linux kernel. | `$maintainer-review Review the interface and lifetime design of this patch series from a long-term maintenance view.` |
@@ -57,9 +57,7 @@ Across sessions ─> $wayfinder (resume a long-running project) / $handoff (hand
 
 | Skill | Origin | When to use | Example |
 | --- | --- | --- | --- |
-| `agy-assist` | Original | Send bounded reading, polishing, text cleanup, or a second opinion to Antigravity through Pi + Antigravity ACP; the main agent checks the result. | `$agy-assist Read this material and list the sourced conclusions and the open questions.` |
-| `improve-codebase-architecture` | Adapted | Review architectural friction only and return evidence-backed improvement candidates without changing code. | `$improve-codebase-architecture Find the structural friction in the order module that is most worth fixing first.` |
-| `bounded-filesystem-cleanup-safety` | Original | Cleanup that will physically delete or destructively move files, directories, or data with unclear boundaries. | `$bounded-filesystem-cleanup-safety Check whether this cleanup scope is safe to run.` |
+| `agy-assist` | Original | Only when the user asks for it: send bounded reading, polishing, text cleanup, or a second opinion on supplied text to Antigravity through Pi + Antigravity ACP; the main agent checks the result. | `$agy-assist Read this material and list the sourced conclusions and the open questions.` |
 | `local-ci` | Original | Set up, run and maintain local CI: single entry script, fast/full tiers, pass-stamp to avoid duplicate runs, git hooks, and split with remote CI. | `$local-ci Check or set up local CI script and pre-push hook, then run full verification.` |
 | `github-release-recovery` | Original | Tags, Actions artifacts, and GitHub Releases disagree or the release workflow fails; diagnose layer by layer and restore a reproducible release. | `$github-release-recovery Find out why this tag did not produce a downloadable release.` |
 | `clean-action` | Original | Only when the user calls it explicitly: shorten the execution path of the current task and stop when done. | `$clean-action Finish this fix by the shortest verifiable path.` |
@@ -120,7 +118,7 @@ After installation, call a skill explicitly with `$skill-name`, or let a runtime
 
 This repository is a curated set of shareable, general-purpose workflows. It does not bundle all my installed skills, built-in official skills, account integrations, or local diagnostic configuration.
 
-Choose the delegation skill by runtime: install `codex-delegation` for Codex and `claude-delegation` for Claude Code; do not treat both as default rules for the same host. If you previously installed `delegation-policy` from this repository, replace it with the matching version so that two rule sets are not active at once. Installing a skill does not create model routes; maintain your own under `Codex delegation routes` or `Claude delegation routes` in your global instructions.
+Choose the delegation skill by runtime: install `codex-delegation` for Codex and `claude-delegation` for Claude Code; do not treat both as default rules for the same host. If you previously installed `delegation-policy` from this repository, replace it with the matching version so that two rule sets are not active at once. Installing a skill does not create model routes; maintain your own under the `Codex delegation` or `Claude delegation routes` section of your global instructions.
 
 ### AGY Assist and Execution: Pi setup
 
@@ -128,9 +126,9 @@ Both skills work with Codex, Claude Code, and OpenCode. The main thread prepares
 
 ```bash
 npx skills@latest add Yongzhaooo/yc-agile-agent-skills --skill agy-assist --skill agy-execution
-npm install -g @earendil-works/pi-coding-agent@1.1.0
-pi install npm:pi-antigravity-acp-provider@0.1.14
 ```
+
+Install Pi 1.1.0 and provider 0.1.14 into a dedicated prefix that pins Pi's sibling packages (a plain `npm install -g` pulls incompatible 1.2.x siblings); see the setup guide below for the steps.
 
 After installing, run `/login antigravity-acp` in Pi, choose Google, and complete the browser login. Set `/antigravity-acp permissions default` first, then pick an available model with `/model`. The official ACP runtime is downloaded on first use. Pi and the provider are third-party open-source components. Installing the skills does not install these dependencies or create account configuration.
 
@@ -204,7 +202,7 @@ Choose a Stop That Shit mode for the actual task, for example `$stop-that-shit r
 
 This repository is released under the MIT License. MyAgents is my personal skill source repository; this is a curated public version with deployment metadata removed. Updates come from reviewed source, not a mirror of runtime directories.
 
-**Original** (written by me): `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`, `test-verification`, `bounded-filesystem-cleanup-safety`, `github-release-recovery`, `clean-action`.
+**Original** (written by me): `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `system-blueprint`, `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`, `test-verification`, `local-ci`, `github-release-recovery`, `clean-action`, `magazine-check-and-write`.
 
 **Contributed** (written by another contributor; no third-party content copied): `route-work`.
 
@@ -212,8 +210,8 @@ This repository is released under the MIT License. MyAgents is my personal skill
 
 | Skill | Upstream | Main changes |
 | --- | --- | --- |
-| `grilling`, `run-pilot`, `wayfinder`, `code-review`, `codebase-design`, `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | Leaner process, no fixed tool dependencies, verification sized to risk; `wayfinder` becomes a local project map with a reading-budget checker. |
-| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | Upstream body kept nearly as is; metadata adjusted. |
+| `grilling`, `run-pilot`, `wayfinder`, `code-review`, `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | Leaner process, no fixed tool dependencies, verification sized to risk; `wayfinder` becomes a local project map with a reading-budget checker; `codebase-design` absorbs upstream `improve-codebase-architecture`. |
+| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | Adopts upstream temp-dir resolution; adds save location, HEAD/working-tree state, and verified-versus-unverified separation; explicit-only in Codex. |
 | `plan-work` | [mattpocock/skills](https://github.com/mattpocock/skills), also drawing on `writing-plans` from [obra/superpowers](https://github.com/obra/superpowers) | Adds concrete interfaces, acceptance evidence, execution dependencies, and separate authorization for communication with people and financial actions. |
 
 Adapted skills keep tracking their upstreams. The upstream revision, change notes, and copyright notice for each are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). When an upstream update is worth adopting, I review and merge it and update the record rather than overwriting local changes.
@@ -222,6 +220,7 @@ Pi, the Antigravity ACP provider, and `agy-profile`, used with the AGY skills, a
 
 ## Changelog
 
+- 2026-11-02: Synced skills whose bodies had fallen behind from MyAgents `a27a0f6` (including the `references/pi-setup.md` shared by `agy-*`). Removed `improve-codebase-architecture` (merged into `codebase-design`) and `bounded-filesystem-cleanup-safety` (its deletion-safety rules moved into an unpublished cleanup workflow), both retired at the source; `clean-action` and `handoff` are now explicit-only in Codex.
 - 2026-10-12: Added `proposal-review` and `maintainer-review` (from MyAgents `0d290ba`). Renamed the repository to `yc-agile-agent-skills`, added the English README, and marked each skill as original or adapted. Synced the planning workflow: new `product-spec` keeps the product's expected behavior in `docs/product.md`; `plan-work` covers the implementation plan for one change, and `run-pilot` stops at experiment evidence. `wayfinder` ships a reading-budget checker; installing the skill does not register agent hooks.
 - 2026-10-11: Moved `agy-assist` and `agy-execution` to Pi + Antigravity ACP, with context summaries from the main thread, Codex/Claude skills, exact session continuation, and two-way Q&A during a run; they can read a project's Wayfinder/Bench, and Windows can optionally switch accounts automatically when quota runs out. The AGY sharing version comes from MyAgents `37c84eb`.
 - 2026-10-03: Updated `wayfinder` and replaced the old `delegation-policy` with `codex-delegation` and `claude-delegation` (from MyAgents `16def2a`). Model routes come from the user's global configuration; when none is configured or the tool cannot express it, work stays on the main thread without silent downgrade.

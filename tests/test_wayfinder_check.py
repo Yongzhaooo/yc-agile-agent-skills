@@ -88,17 +88,17 @@ def test_stop_blocks_only_growth_made_since_the_turn_snapshot(tmp_path: Path):
 
     start = _hook("session-start", state, agent)
     assert "over its 3000-token budget" in start["hookSpecificOutput"]["additionalContext"]
-    assert _hook("stop", state, agent) is None  # untouched this turn
+    assert _hook("stop", state, agent) == {}  # untouched this turn
 
     wayfinder.write_text(BIG + "中" * 50, encoding="utf-8")
     blocked = _hook("stop", state, agent)
     assert blocked["decision"] == "block" and "+50 this change" in blocked["reason"]
-    assert _hook("stop", state, agent) is None  # one reminder per outcome
-    assert _hook("stop", state, {**agent, "stop_hook_active": True}) is None
+    assert _hook("stop", state, agent) == {}  # one reminder per outcome
+    assert _hook("stop", state, {**agent, "stop_hook_active": True}) == {}
 
     _hook("user-prompt-submit", state, agent)
     wayfinder.write_text(BIG, encoding="utf-8")
-    assert _hook("stop", state, agent) is None  # shrinking is always allowed
+    assert _hook("stop", state, agent) == {}  # shrinking is always allowed
 
 
 def test_stop_without_a_snapshot_gives_no_verdict(tmp_path: Path):
@@ -107,7 +107,7 @@ def test_stop_without_a_snapshot_gives_no_verdict(tmp_path: Path):
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
     subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@e", "commit", "-qm", "init"], cwd=repo, check=True)
     (repo / "docs" / "wayfinder.md").write_text(BIG, encoding="utf-8")
-    assert _hook("stop", tmp_path, {"cwd": str(repo), "session_id": "fresh"}) is None
+    assert _hook("stop", tmp_path, {"cwd": str(repo), "session_id": "fresh"}) == {}
 
 
 def test_map_created_during_the_turn_is_judged_from_empty(tmp_path: Path):
@@ -147,7 +147,7 @@ def test_antigravity_hooks_cover_every_workspace(tmp_path: Path):
 
 
 def test_hooks_ignore_missing_session_or_map(tmp_path: Path):
-    assert _hook("stop", tmp_path, {"cwd": str(tmp_path), "session_id": "s"}) is None
+    assert _hook("stop", tmp_path, {"cwd": str(tmp_path), "session_id": "s"}) == {}
     repo = _repo(tmp_path, BIG)
-    assert _hook("session-start", tmp_path, {"cwd": str(repo)}) is None
+    assert _hook("session-start", tmp_path, {"cwd": str(repo)}) == {}
     assert _hook("agy-stop", tmp_path, {"workspacePaths": [str(repo)]}) == {}

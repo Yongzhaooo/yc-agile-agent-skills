@@ -1,0 +1,6 @@
+interface:
+  display_name: "Clean Action"
+  short_description: "Simplify execution without fragmenting the work"
+  default_prompt: "Use $clean-action to complete this task through the simplest sufficient execution path."
+policy:
+  allow_implicit_invocation: false
