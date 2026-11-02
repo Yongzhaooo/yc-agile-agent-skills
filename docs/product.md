@@ -26,7 +26,7 @@ Last confirmed: not yet confirmed
 - 每次更新注明取自 MyAgents 的哪个提交，记在 README 更新记录，使读者能判断新旧。（AGENTS.md 已陈述）
 
 ### 质量
-- 带脚本的 skill（`agy-*`、`wayfinder` 检查）有离线测试，不调用模型；README 声称的测试数与实际一致。（README 已陈述，22 项）
+- 带脚本的 skill（`agy-*`、`wayfinder` 检查）有离线测试，不调用模型；README 声称的测试数与实际一致。（README 已陈述，AGY 23 项）
 
 ## Non-goals
 

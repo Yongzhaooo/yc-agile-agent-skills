@@ -22,10 +22,12 @@ route does not list, or crosses modules or stages with no blueprint goes through
 
 Planning alone does not authorize implementation, remote issues, or Git history changes.
 Honor implementation authority already supplied by the user. Outward actions (messages,
-commitments, payments) follow the global authorization rule; keep each such step separate
-from its preparation, record any existing authorization for that exact action, and mark
-an uncovered step **awaiting specific user authorization** with the approval it needs as
-its stop condition. The mark carries into every handoff, delegated task, and automation.
+commitments, payments) need authorization for that exact action; broad execution
+authority and an approved plan do not cover them. Keep each such step separate from its
+preparation, record any existing authorization for that exact action, and mark an
+uncovered step **awaiting specific user authorization** with the approval it needs
+(recipient or destination, content or commitment, amount and terms) as its stop
+condition. The mark carries into every handoff, delegated task, and automation.
 
 ## Ground the plan
 

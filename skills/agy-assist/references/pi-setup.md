@@ -56,9 +56,13 @@ user's machine. Check the provider README before upgrading this combination.
 If a run fails with `Antigravity did not confirm the requested model selection`
 and the session was created, suspect the provider/ACP pairing before credentials or
 the model: ACP 1.4 returns separate `model` and `thought_level` selectors, which
-provider 0.1.15 does not recognise. A local compatibility patch to the installed
-provider fixes it, but an npm reinstall removes the patch: reapply and check it, then
-rerun the same model. A patch should refuse other provider versions; after an upgrade,
+provider 0.1.15 does not recognise. These skills ship no patch. Until upstream supports
+ACP 1.4, patch the installed provider source: in `src/acp/session-state.ts`, when a
+`thought_level` select option exists, report the available and current models as
+combined `<model>-<level>` IDs (keep IDs already ending in `-low`, `-medium` or `-high`);
+in `src/acp/connection.ts`, confirm a `model` selection against those combined session
+models instead of the raw model selector. An npm reinstall removes the patch: reapply
+and check it, then rerun the same model. Apply it only to provider 0.1.15; after an upgrade,
 check upstream support instead of forcing it.
 
 ## Log in and configure the route
