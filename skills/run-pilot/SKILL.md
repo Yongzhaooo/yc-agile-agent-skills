@@ -108,7 +108,8 @@ attempts within the authorized scope only need criteria written before their res
 count each in the attempt record. Settle statistical and process questions (whether a
 read counts as leakage, whether an earlier stop rule still binds) with the recorded
 evidence instead of asking the user. Ask the user only for spending beyond the authorized
-scope, outward-facing actions, or product decisions.
+scope, separately gated actions not already authorized, outward-facing actions, or
+product decisions.
 
 Otherwise the pilot ends at the evidence. Choosing the next step is a route decision for
 the user or, when the project keeps a map, for its route reassessment. State only what

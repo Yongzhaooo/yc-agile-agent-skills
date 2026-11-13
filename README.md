@@ -252,6 +252,7 @@ AGY 配套的 Pi、Antigravity ACP provider 和 `agy-profile` 是独立的第三
 
 ## 更新记录
 
+- 2026-11-13：从 MyAgents `641a6f9` 同步 `run-pilot`：已获授权的试验预算不覆盖需另行批准的动作，这类动作未获授权时仍要先问用户。其余已公开 skill 在源仓库没有变化。
 - 2026-11-02：从 MyAgents `a27a0f6` 同步正文落后的 skills（含 `agy-*` 共享的 `references/pi-setup.md`）。移除源仓库已退役的 `improve-codebase-architecture`（并入 `codebase-design`）和 `bounded-filesystem-cleanup-safety`（删除安全规则已移入未公开的清理流程）；`clean-action`、`handoff` 在 Codex 中改为仅显式调用。
 - 2026-10-12：新增 `proposal-review` 与 `maintainer-review`（取自 MyAgents `0d290ba`）。仓库更名为 `yc-agile-agent-skills`，增加英文 README，并标明每个 skill 是原创还是改编。同步规划工作流：新增 `product-spec`，用 `docs/product.md` 保存产品当前应有的行为；`plan-work` 负责一次变更的实施计划，`run-pilot` 停在试验证据。`wayfinder` 附带阅读预算检查脚本，安装 skill 不会自动注册 Agent hooks。
 - 2026-10-11：`agy-assist` 与 `agy-execution` 已迁移到 Pi + Antigravity ACP，支持主线程传入上下文摘要、Codex／Claude Skills、精确会话续接和运行中的双向问答；可读项目 Wayfinder／Bench，Windows 可选启用额度耗尽后的自动切号。AGY 分享版取自 MyAgents `37c84eb`。
