@@ -6,7 +6,7 @@ Written by the repository author; no third-party skill content:
 `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `system-blueprint`,
 `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`,
 `test-verification`, `local-ci`, `github-release-recovery`, `clean-action`,
-`magazine-check-and-write`.
+`magazine-check-and-write`, `agent-context-audit`.
 
 ## Contributed skills
 

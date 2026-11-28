@@ -62,6 +62,7 @@
 | `github-release-recovery` | 原创 | 标签、Actions artifact 和 GitHub Release 状态不一致或发布流程失败时，分层诊断并恢复可复现发布。 | `$github-release-recovery 检查这个 tag 为什么没有生成可下载的 Release。` |
 | `clean-action` | 原创 | 仅在用户明确调用时，压缩当前任务的执行路径并在完成后停止。 | `$clean-action 按最短可验证路径完成这个修复。` |
 | `magazine-check-and-write` | 原创 | 对照一手来源核查视频、新闻或文章，写成纠错后的中文杂志式文章或逐条核查表；内置 B 站字幕抓取。 | `$magazine-check-and-write 核查这条新闻里的数字和引语，给出逐条结论。` |
+| `agent-context-audit` | 原创 | 审查各编码 Agent 实际加载的上下文（全局与项目指令、rules、skills、长期记忆及其指向的文档），找出失实或过时的说法、失效引用、超出宿主长度上限、重复、矛盾和记忆腐化；覆盖 Claude Code、Codex、OpenCode、Antigravity 和 omp，附带只读扫描脚本。默认只读，要求修复时才改。 | `$agent-context-audit 检查本机各 Agent 的全局指令和当前项目的 AGENTS.md 有没有过时内容。` |
 | `route-work` | 贡献 | 仅在用户明确调用时，根据当前处境指出下一步该调用的 skill、后续路线和需要人决定的点，然后停下，不执行。概念参考 [ask-matt](https://www.aihero.dev/skills-ask-matt)。 | `$route-work 我要从零开始一个新项目，应该先用哪个？` |
 
 ## 语言
@@ -234,7 +235,7 @@ Stop That Shit 要按实际任务选择模式，例如 `$stop-that-shit review -
 
 本仓库以 MIT License 发布。MyAgents 是我的个人技能源仓库，这里是经过选择、去除部署元数据的公开分享版；更新从已审阅的源码整理，不直接镜像运行时目录。
 
-**原创**（我自己编写）：`repo-map`、`proposal-review`、`maintainer-review`、`product-spec`、`system-blueprint`、`codex-delegation`、`claude-delegation`、`agy-assist`、`agy-execution`、`test-verification`、`local-ci`、`github-release-recovery`、`clean-action`、`magazine-check-and-write`。
+**原创**（我自己编写）：`repo-map`、`proposal-review`、`maintainer-review`、`product-spec`、`system-blueprint`、`codex-delegation`、`claude-delegation`、`agy-assist`、`agy-execution`、`test-verification`、`local-ci`、`github-release-recovery`、`clean-action`、`magazine-check-and-write`、`agent-context-audit`。
 
 **贡献**（由其他贡献者编写，未复制第三方内容）：`route-work`。
 
@@ -252,6 +253,7 @@ AGY 配套的 Pi、Antigravity ACP provider 和 `agy-profile` 是独立的第三
 
 ## 更新记录
 
+- 2026-11-28：新增 `agent-context-audit`（取自 MyAgents `7cc0b47`），附带扫描脚本 `scripts/context_scan.py` 及其测试。
 - 2026-11-13：从 MyAgents `641a6f9` 同步 `run-pilot`：已获授权的试验预算不覆盖需另行批准的动作，这类动作未获授权时仍要先问用户。其余已公开 skill 在源仓库没有变化。
 - 2026-11-02：从 MyAgents `a27a0f6` 同步正文落后的 skills（含 `agy-*` 共享的 `references/pi-setup.md`）。移除源仓库已退役的 `improve-codebase-architecture`（并入 `codebase-design`）和 `bounded-filesystem-cleanup-safety`（删除安全规则已移入未公开的清理流程）；`clean-action`、`handoff` 在 Codex 中改为仅显式调用。
 - 2026-10-12：新增 `proposal-review` 与 `maintainer-review`（取自 MyAgents `0d290ba`）。仓库更名为 `yc-agile-agent-skills`，增加英文 README，并标明每个 skill 是原创还是改编。同步规划工作流：新增 `product-spec`，用 `docs/product.md` 保存产品当前应有的行为；`plan-work` 负责一次变更的实施计划，`run-pilot` 停在试验证据。`wayfinder` 附带阅读预算检查脚本，安装 skill 不会自动注册 Agent hooks。

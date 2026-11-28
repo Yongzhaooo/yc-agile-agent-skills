@@ -62,6 +62,7 @@ Across sessions ─> $wayfinder (resume a long-running project) / $handoff (hand
 | `github-release-recovery` | Original | Tags, Actions artifacts, and GitHub Releases disagree or the release workflow fails; diagnose layer by layer and restore a reproducible release. | `$github-release-recovery Find out why this tag did not produce a downloadable release.` |
 | `clean-action` | Original | Only when the user calls it explicitly: shorten the execution path of the current task and stop when done. | `$clean-action Finish this fix by the shortest verifiable path.` |
 | `magazine-check-and-write` | Original | Fact-check a video, news story, or article against primary sources and write a corrected Chinese magazine-style feature or a claim-by-claim check table; includes a Bilibili transcript fetcher. | `$magazine-check-and-write Check the numbers and quotes in this news story claim by claim.` |
+| `agent-context-audit` | Original | Review what coding agents actually load (global and project instructions, rules, skills, long-term memory and the docs they point to) for false or stale claims, dead references, host-limit overruns, duplication, contradictions and memory rot across Claude Code, Codex, OpenCode, Antigravity and omp; includes a read-only scanner. Read-only unless asked to fix. | `$agent-context-audit Check whether this machine's global agent instructions and this project's AGENTS.md are out of date.` |
 | `route-work` | Contributed | Only when the user calls it explicitly: from the current situation, name the next skill to call, the route after it, and the points that need a human decision, then stop without running anything. Concept inspired by [ask-matt](https://www.aihero.dev/skills-ask-matt). | `$route-work I'm starting a new project from scratch. Which skill comes first?` |
 
 ## Language
@@ -202,7 +203,7 @@ Choose a Stop That Shit mode for the actual task, for example `$stop-that-shit r
 
 This repository is released under the MIT License. MyAgents is my personal skill source repository; this is a curated public version with deployment metadata removed. Updates come from reviewed source, not a mirror of runtime directories.
 
-**Original** (written by me): `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `system-blueprint`, `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`, `test-verification`, `local-ci`, `github-release-recovery`, `clean-action`, `magazine-check-and-write`.
+**Original** (written by me): `repo-map`, `proposal-review`, `maintainer-review`, `product-spec`, `system-blueprint`, `codex-delegation`, `claude-delegation`, `agy-assist`, `agy-execution`, `test-verification`, `local-ci`, `github-release-recovery`, `clean-action`, `magazine-check-and-write`, `agent-context-audit`.
 
 **Contributed** (written by another contributor; no third-party content copied): `route-work`.
 
@@ -220,6 +221,7 @@ Pi, the Antigravity ACP provider, and `agy-profile`, used with the AGY skills, a
 
 ## Changelog
 
+- 2026-11-28: Added `agent-context-audit` (from MyAgents `7cc0b47`), with its scanner `scripts/context_scan.py` and a test.
 - 2026-11-13: Synced `run-pilot` from MyAgents `641a6f9`: an authorized experiment budget does not cover actions that need their own approval, so those still go to the user unless already authorized. No other published skill changed at the source.
 - 2026-11-02: Synced skills whose bodies had fallen behind from MyAgents `a27a0f6` (including the `references/pi-setup.md` shared by `agy-*`). Removed `improve-codebase-architecture` (merged into `codebase-design`) and `bounded-filesystem-cleanup-safety` (its deletion-safety rules moved into an unpublished cleanup workflow), both retired at the source; `clean-action` and `handoff` are now explicit-only in Codex.
 - 2026-10-12: Added `proposal-review` and `maintainer-review` (from MyAgents `0d290ba`). Renamed the repository to `yc-agile-agent-skills`, added the English README, and marked each skill as original or adapted. Synced the planning workflow: new `product-spec` keeps the product's expected behavior in `docs/product.md`; `plan-work` covers the implementation plan for one change, and `run-pilot` stops at experiment evidence. `wayfinder` ships a reading-budget checker; installing the skill does not register agent hooks.

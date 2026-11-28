@@ -1,0 +1,97 @@
+{
+  "about": "Where each agent loads instructions, skills and memory, and the limits it applies. Collected 2026-11-01 from official docs, installed sources and local checks (Claude Code 2.1.302, Codex 0.155, OpenCode 1.18.30, Antigravity agy 1.4.3, Gemini CLI 0.60, pi 1.1.0; omp 18.12 added 2026-11-02). Only the project root directory is checked for project files; agents also walk ancestors and some load subdirectories on demand. omp reads other agents' user-level files only when listed in its enabledProviders setting.",
+  "agents": [
+    {
+      "id": "claude",
+      "commands": ["claude"],
+      "homes": {"claude_home": {"env": ["CLAUDE_CONFIG_DIR"], "default": "~/.claude"}},
+      "global_instructions": ["{claude_home}/CLAUDE.md"],
+      "global_rules_dirs": ["{claude_home}/rules"],
+      "project_instructions": {
+        "names": ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"],
+        "fallback_names": ["AGENTS.md", ".claude/AGENTS.md"],
+        "rules_dirs": [".claude/rules"]
+      },
+      "skill_roots": ["{claude_home}/skills"],
+      "project_skill_roots": [".claude/skills"],
+      "memory": {"kind": "claude-auto-memory", "root": "{claude_home}/projects"},
+      "limits": [
+        {"kind": "memory_index", "max_lines": 200, "max_bytes": 25600, "severity": "error", "note": "Claude Code loads only the first 200 lines or 25KB of MEMORY.md"},
+        {"kind": "instruction_file_bytes", "max": 4194304, "severity": "error", "note": "Claude Code skips an instruction file over 4 MiB entirely"},
+        {"kind": "instruction_file_lines", "max": 200, "severity": "info", "note": "Claude Code docs target under 200 lines per CLAUDE.md"},
+        {"kind": "skill_listing_chars", "max": 1536, "severity": "error", "note": "description plus when_to_use is cut at 1,536 characters in the skill listing"}
+      ]
+    },
+    {
+      "id": "codex",
+      "homes": {"codex_home": {"env": ["CODEX_HOME"], "default": "~/.codex"}},
+      "global_instructions": ["{codex_home}/AGENTS.override.md", "{codex_home}/AGENTS.md"],
+      "global_first_nonempty_only": true,
+      "project_instructions": {"names": ["AGENTS.override.md", "AGENTS.md"], "one_per_directory": true},
+      "skill_roots": ["{codex_home}/skills", "~/.agents/skills"],
+      "project_skill_roots": [".agents/skills"],
+      "config_overrides": {"project_doc_max_bytes": {"file": "{codex_home}/config.toml", "pattern": "^\\s*project_doc_max_bytes\\s*=\\s*(\\d+)"}},
+      "limits": [
+        {"kind": "combined_instruction_bytes", "max": 32768, "config_key": "project_doc_max_bytes", "include_global": false, "severity": "error", "note": "Codex cuts project instructions past project_doc_max_bytes mid-file without a marker and drops deeper files"}
+      ]
+    },
+    {
+      "id": "opencode",
+      "commands": ["opencode"],
+      "homes": {"opencode_home": {"env": ["OPENCODE_CONFIG_DIR"], "default": "~/.config/opencode"}},
+      "global_instructions": ["{opencode_home}/AGENTS.md", "~/.claude/CLAUDE.md"],
+      "global_first_nonempty_only": true,
+      "project_instructions": {"names": ["AGENTS.md", "CLAUDE.md", "CONTEXT.md"], "one_per_directory": true},
+      "skill_roots": ["{opencode_home}/skills", "{opencode_home}/skill", "~/.claude/skills", "~/.agents/skills"],
+      "project_skill_roots": [".opencode/skills", ".opencode/skill", ".claude/skills", ".agents/skills"],
+      "limits": []
+    },
+    {
+      "id": "antigravity",
+      "commands": ["agy"],
+      "homes": {"gemini_home": {"env": [], "default": "~/.gemini"}},
+      "global_instructions": ["{gemini_home}/AGENTS.md", "{gemini_home}/GEMINI.md", "{gemini_home}/config/AGENTS.md", "{gemini_home}/config/GEMINI.md"],
+      "global_rules_dirs": ["{gemini_home}/config/rules"],
+      "rules_require_frontmatter": "trigger",
+      "project_instructions": {"names": ["AGENTS.md", "GEMINI.md", ".agents/AGENTS.md", ".agents/GEMINI.md"], "rules_dirs": [".agents/rules", ".agent/rules"]},
+      "skill_roots": ["{gemini_home}/config/skills", "{gemini_home}/antigravity-cli/skills", "{gemini_home}/skills", "{gemini_home}/antigravity/skills"],
+      "project_skill_roots": [".agents/skills", ".agent/skills"],
+      "limits": [
+        {"kind": "instruction_file_bytes", "max": 24000, "severity": "error", "note": "Antigravity truncates each rule or instruction file after 24,000 bytes"},
+        {"kind": "combined_instruction_tokens", "max": 20000, "include_project": false, "severity": "warn", "note": "Antigravity demotes the largest global and always-on files to on-demand pointers past about 20k tokens"}
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "commands": ["gemini"],
+      "homes": {"gemini_home": {"env": [], "default": "~/.gemini"}},
+      "global_instructions": ["{gemini_home}/GEMINI.md"],
+      "project_instructions": {"names": ["GEMINI.md"]},
+      "skill_roots": ["{gemini_home}/skills", "~/.agents/skills"],
+      "project_skill_roots": [".gemini/skills", ".agents/skills"],
+      "limits": []
+    },
+    {
+      "id": "pi",
+      "commands": ["pi"],
+      "homes": {"pi_home": {"env": ["PI_CODING_AGENT_DIR"], "default": "~/.pi/agent"}},
+      "global_instructions": ["{pi_home}/AGENTS.override.md", "{pi_home}/AGENTS.md", "{pi_home}/CLAUDE.md"],
+      "global_first_nonempty_only": true,
+      "project_instructions": {"names": ["AGENTS.override.md", "AGENTS.md", "CLAUDE.md"], "one_per_directory": true},
+      "skill_roots": ["{pi_home}/skills", "~/.agents/skills"],
+      "project_skill_roots": [".pi/skills", ".agents/skills"],
+      "config_path_lists": [{"file": "{pi_home}/settings.json", "json_key": "skills"}],
+      "limits": []
+    },
+    {
+      "id": "omp",
+      "commands": ["omp"],
+      "homes": {"omp_home": {"env": ["PI_CODING_AGENT_DIR"], "default": "~/.omp/agent"}},
+      "global_instructions": ["{omp_home}/AGENTS.md", "{omp_home}/RULES.md", "~/.agent/AGENTS.md", "~/.agents/AGENTS.md"],
+      "project_instructions": {"names": [".omp/AGENTS.md", ".claude/CLAUDE.md", ".agent/AGENTS.md", ".agents/AGENTS.md", ".gemini/GEMINI.md", ".github/copilot-instructions.md", "AGENTS.md", "CLAUDE.md"], "one_per_directory": true},
+      "skill_roots": ["{omp_home}/skills", "{omp_home}/managed-skills", "~/.agent/skills", "~/.agents/skills"],
+      "project_skill_roots": [".omp/skills", ".claude/skills", ".codex/skills", ".opencode/skills", ".github/skills", ".agent/skills", ".agents/skills"],
+      "limits": []
+    }
+  ]
+}

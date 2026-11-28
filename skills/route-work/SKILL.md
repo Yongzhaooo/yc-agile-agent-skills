@@ -64,6 +64,8 @@ candidate → `plan-work` if the refactor is non-trivial.
 `github-release-recovery` when a tag and its Release disagree; `agy-assist` for bounded
 reading, polishing or a second opinion when the user asks for AGY;
 `magazine-check-and-write` to fact-check a video or article into a Chinese feature;
+`agent-context-audit` to check agent instructions, skills and memory for stale or
+conflicting content;
 `clean-action` only on explicit request.
 
 ## Close pairs
